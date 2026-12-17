@@ -40,4 +40,14 @@
     <lastmod>2026-10-08</lastmod>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://gt7trace.netlify.app/gt7-telemetry-pc</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gt7trace.netlify.app/gt7-gear-ratios</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.7</priority>
+  </url>
 </urlset>

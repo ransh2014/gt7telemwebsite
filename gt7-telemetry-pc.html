@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1DRKJH6JTG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-1DRKJH6JTG');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GT7 Telemetry on PC — Free Live Dashboard &amp; Lap Analyzer | TRACE</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%2308080a'/><path d='M7 6 L19 6 L27 16 L19 26 L7 26 L15 16 Z' fill='%23c8102e'/></svg>">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/styles.css">
+<meta name="description" content="See Gran Turismo 7 telemetry on your PC: live dashboard, lap analysis and race analysis over your local network. Free and open source, no mods.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gt7trace.netlify.app/gt7-telemetry-pc">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRACE">
+<meta property="og:title" content="GT7 Telemetry on PC — Free Live Dashboard &amp; Lap Analyzer | TRACE">
+<meta property="og:description" content="See Gran Turismo 7 telemetry on your PC: live dashboard, lap analysis and race analysis over your local network. Free and open source, no mods.">
+<meta property="og:url" content="https://gt7trace.netlify.app/gt7-telemetry-pc">
+<meta property="og:image" content="https://gt7trace.netlify.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.page-hdr.lg { max-width:1000px; padding-top:160px; }
+.page-hdr.lg h1 { font-size:clamp(3rem,8.4vw,7.2rem); }
+.page-hdr.lg h1 em  { color:var(--orange); font-style:normal; }
+.page-hdr.lg h1 span{ color:var(--blue-2); }
+.page-hdr.lg p { font-size:1.1rem; max-width:580px; }
+
+.content { max-width:720px; margin:0 auto; padding:0 52px; }
+.section { padding:56px 0; border-bottom:1px solid var(--line); }
+.section:last-child { border-bottom:none; }
+.section .eyebrow { margin-bottom:14px; }
+.section h2 {
+  font-family:'Sora', sans-serif;
+  font-weight:600; font-size:2rem;
+  text-transform:uppercase; letter-spacing:.04em;
+  margin-bottom:20px; line-height:1;
+}
+.prose { font-size:.95rem; color:var(--mid); line-height:1.85; margin-bottom:18px; }
+.prose:last-child { margin-bottom:0; }
+.prose strong { color:var(--txt); font-weight:500; }
+.prose a { color:var(--blue-2); text-decoration:none; }
+.prose a:hover { text-decoration:underline; }
+
+.data-table {
+  width:100%; border-collapse:collapse; margin:20px 0 8px;
+  font-family:'JetBrains Mono', monospace; font-size:.82rem;
+}
+.data-table th {
+  text-align:left; color:var(--dim);
+  font-size:.65rem; letter-spacing:.14em; text-transform:uppercase;
+  padding:0 14px 10px; border-bottom:1px solid var(--line-2);
+}
+.data-table td {
+  padding:12px 14px; border-bottom:1px solid var(--line);
+  color:var(--mid); vertical-align:top;
+}
+.data-table td:first-child { color:var(--blue-2); white-space:nowrap; }
+
+.discovery {
+  background:rgba(28, 92, 88,.08);
+  border:1px solid rgba(28, 92, 88,.22);
+  border-left:3px solid var(--blue);
+  border-radius:var(--radius);
+  padding:22px 26px; margin:24px 0;
+}
+.discovery p { font-size:.9rem; color:var(--mid); line-height:1.8; margin:0; }
+.discovery p strong { color:var(--blue-2); }
+
+.not-collected {
+  background:rgba(60, 154, 95,.06);
+  border:1px solid rgba(60, 154, 95,.2);
+  border-left:3px solid var(--green);
+  border-radius:var(--radius);
+  padding:22px 26px; margin:24px 0;
+}
+.not-collected ul { margin:0; padding-left:18px; }
+.not-collected li { font-size:.88rem; color:var(--mid); line-height:1.9; }
+
+/* ── CALLOUT WATERMARKS ── */
+.discovery, .not-collected { isolation:isolate; overflow:hidden; position:relative; }
+.discovery > *, .not-collected > * { position:relative; z-index:1; }
+.discovery::after, .not-collected::after {
+  content:'';
+  position:absolute; right:-16px; bottom:-16px; z-index:0;
+  width:120px; height:120px;
+  background-repeat:no-repeat; background-position:bottom right; background-size:contain;
+  opacity:.05; pointer-events:none;
+  transition:opacity .35s ease;
+}
+.discovery:hover::after, .not-collected:hover::after { opacity:.1; }
+.disc-eye::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M6 50 C20 26 40 16 50 16 C60 16 80 26 94 50 C80 74 60 84 50 84 C40 84 20 74 6 50 Z' stroke='white' stroke-width='5' fill='none' stroke-linejoin='round'/><circle cx='50' cy='50' r='14' stroke='white' stroke-width='5' fill='none'/></svg>"); }
+.nc-shield::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 8 L86 22 V48 C86 70 70 86 50 94 C30 86 14 70 14 48 V22 Z' stroke='white' stroke-width='5' fill='none' stroke-linejoin='round'/><path d='M36 50 L46 60 L66 38' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+.disc-trophy::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M32 14 H68 V38 C68 52 60 62 50 62 C40 62 32 52 32 38 Z' stroke='white' stroke-width='5' fill='none'/><path d='M32 20 H18 C18 34 24 42 32 44' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/><path d='M68 20 H82 C82 34 76 42 68 44' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/><line x1='50' y1='62' x2='50' y2='78' stroke='white' stroke-width='5'/><line x1='34' y1='90' x2='66' y2='90' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='50' y1='78' x2='50' y2='90' stroke='white' stroke-width='5'/></svg>"); }
+.disc-id::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='24' width='80' height='52' rx='6' stroke='white' stroke-width='5' fill='none'/><circle cx='34' cy='50' r='10' stroke='white' stroke-width='5' fill='none'/><line x1='54' y1='42' x2='78' y2='42' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='54' y1='58' x2='72' y2='58' stroke='white' stroke-width='5' stroke-linecap='round'/></svg>"); }
+.disc-globe::after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' stroke='white' stroke-width='5' fill='none'/><ellipse cx='50' cy='50' rx='16' ry='38' stroke='white' stroke-width='5' fill='none'/><line x1='12' y1='50' x2='88' y2='50' stroke='white' stroke-width='5'/><path d='M18 30 H82 M18 70 H82' stroke='white' stroke-width='4' fill='none'/></svg>"); }
+
+
+@media(max-width:780px){
+  .page-hdr.lg { padding-top:120px; }
+  .content { padding:0 20px; }
+  .data-table { font-size:.74rem; }
+  .data-table th, .data-table td { padding:8px 8px; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "GT7 Telemetry on PC \u2014 Free Live Dashboard &amp; Lap Analyzer | TRACE", "url": "https://gt7trace.netlify.app/gt7-telemetry-pc", "description": "See Gran Turismo 7 telemetry on your PC: live dashboard, lap analysis and race analysis over your local network. Free and open source, no mods."}</script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to content</a>
+<nav>
+  <a href="/" class="logo">TRACE <span>GT7</span></a>
+  <div class="nav-links">
+    <a href="/about" class="nav-link">About</a>
+    <a href="/features" class="nav-link">Features</a>
+    <a href="/leaderboard" class="nav-link">Leaderboard</a>
+    <a href="/totalfiles" class="nav-link">Files</a>
+    <a href="/privacy" class="nav-link">Privacy</a>
+    <a href="/archived" class="nav-link">Archived</a>
+    <a href="/setup" class="nav-btn orange">Set It Up →</a>
+    <a href="https://ko-fi.com/ransh" target="_blank" rel="noopener noreferrer" class="nav-btn gold">Support</a>
+  </div>
+  <button class="nav-burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<main id="main-content">
+<header class="page-hdr lg"><h1>GT7 telemetry <em>on PC</em></h1><p>Gran Turismo 7 sends telemetry over your home network. TRACE reads it, free, with no mods.</p></header>
+<div class="content">
+<section class="section"><h2>What you need</h2><p class="prose">A PS4 or PS5 running GT7, and a PC on the same local network. TRACE runs on Windows, macOS and Linux, and there is an Android app too.</p></section>
+<section class="section"><h2>How to connect</h2><p class="prose"><strong>1.</strong> Install TRACE from the <a href="/setup">setup page</a>.</p><p class="prose"><strong>2.</strong> On the console, open Settings → Network → View Connection Status and note the IP address.</p><p class="prose"><strong>3.</strong> Start GT7, open the Live Dashboard, enter the IP and press Enter. There is also an Auto-Detect button.</p></section>
+<section class="section"><h2>What you see</h2><p class="prose">Speed, RPM, gear, throttle, brake, tyre temperatures and slip, a track map, and your live delta to your best lap. After driving, compare two laps in the <a href="/features">Lap Analyst</a>.</p></section>
+<section class="section"><h2>Not connecting?</h2><p class="prose">Check that both devices are on the same network and that your firewall allows UDP ports 33739 and 33740.</p></section>
+</div>
+</main>
+<footer>TRACE — community tool, not affiliated with Polyphony Digital or Sony Interactive Entertainment · Original protocol by <a href="https://github.com/Bornhall/gt7telemetry" target="_blank" rel="noopener noreferrer">Bornhall</a> · Car &amp; track database by <a href="https://github.com/ddm999/gt7info" target="_blank" rel="noopener noreferrer">ddm999</a> &middot; <a href="/features">Features</a>
+  <a href="/leaderboard">Leaderboard</a>
+  <a href="/totalfiles">Files</a> &middot; <a href="/about">About</a> &middot; <a href="/setup">Setup</a> &middot; <a href="/archived">Archived</a> &middot; <a href="https://github.com/ransh2014/gt7telemtrace" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://ko-fi.com/ransh" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Support on Ko-fi</a></footer>
+
+<script src="/assets/site.js"></script>
+<script src="/assets/trace-chat.js" data-endpoint="https://trace-support-bot.shruthi-rai.workers.dev" defer></script>
+
+</body>
+</html>

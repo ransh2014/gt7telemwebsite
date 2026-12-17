@@ -61,3 +61,15 @@
   to = "/archived"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/gt7-telemetry-pc.html"
+  to = "/gt7-telemetry-pc"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gt7-gear-ratios.html"
+  to = "/gt7-gear-ratios"
+  status = 301
+  force = true
