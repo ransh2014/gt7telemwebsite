@@ -365,6 +365,7 @@
         </a>
       </div>
       <p class="step-body" style="margin-top:12px;">Most people want the .exe above. The source download is only useful if you want to read or modify the code — run it with <code>pip install -r requirements.txt</code> then <code>python launcher.py</code> (the Python Source walkthrough below has the exact commands for each platform).</p>
+<p class="step-body" style="margin-top:10px;">Enjoying TRACE? A <a href="https://github.com/ransh2014/gt7telemtrace" target="_blank" rel="noopener noreferrer">&#9733; star on GitHub</a> helps other drivers find it.</p>
       <p class="step-body" style="margin-top:10px;">Prefer the terminal? In PowerShell: <code>iwr https://github.com/ransh2014/gt7telemtrace/releases/latest/download/gt7telem-windows.zip -OutFile gt7telem-windows.zip</code> for the .exe, or swap in <code>gt7telem-source.zip</code> for the Python source.</p>
       <div class="cb">iwr https://github.com/ransh2014/gt7telemtrace/releases/latest/download/gt7telem-windows.zip -OutFile gt7telem-windows.zip</div>
       <div class="info" style="margin-top:14px;"><strong>Prefer pip or uv?</strong> <code>pip install gt7tracetelem</code> installs it as a library too &mdash; note the importable module is <code>gt7telem</code> (not <code>gt7tracetelem</code>): <code>import gt7telem</code>, or run <code>gt7telem</code> from the terminal. If you already have an unrelated package that installs a top-level <code>gt7telem</code> module, the two will conflict &mdash; check first with <code>pip show gt7telem</code>. Want TRACE inside the terminal instead of a window? Run <code>gt7telem tui</code>; it works on Windows, macOS and Linux and is part of the same install.</div>
@@ -777,10 +778,11 @@ python launcher.py</div>
   TRACE — community tool, not affiliated with Polyphony Digital or Sony Interactive Entertainment<br>
   Original UDP protocol by <a href="https://github.com/Bornhall/gt7telemetry" target="_blank" rel="noopener noreferrer">Bornhall</a> · Car &amp; track database by <a href="https://github.com/ddm999/gt7info" target="_blank" rel="noopener noreferrer">ddm999</a> &middot; <a href="/features">Features</a>
   <a href="/leaderboard">Leaderboard</a>
-  <a href="/totalfiles">Files</a> &middot; <a href="/about">About</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/archived">Archived</a> &middot; <a href="https://github.com/ransh2014/gt7telemtrace" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://ko-fi.com/ransh" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Support on Ko-fi</a>
+  <a href="/totalfiles">Files</a> &middot; <a href="/about">About</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/archived">Archived</a> &middot; <a href="https://github.com/ransh2014/gt7telemtrace" target="_blank" rel="noopener noreferrer" style="color:var(--txt);">&#9733; Star on GitHub</a> &middot; <a href="https://ko-fi.com/ransh" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Support on Ko-fi</a>
 </footer>
 
 <script src="/assets/site.js"></script>
+<script src="/assets/dl-anim.js" defer></script>
 <script src="/assets/trace-chat.js" data-endpoint="https://trace-support-bot.shruthi-rai.workers.dev" defer></script>
 <script>
 const osTabs = Array.from(document.querySelectorAll('.os-tab'));
